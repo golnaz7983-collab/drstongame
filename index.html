@@ -8,14 +8,14 @@
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#f4f1e8;font-family:Tahoma,Arial,sans-serif;overflow:hidden}button,input{font:inherit}button{cursor:pointer;border:1px solid #536674;background:#293b48;color:#f7f1df;border-radius:9px;padding:9px 13px}button:hover{border-color:var(--gold);background:#354b59}button:disabled{opacity:.35;cursor:not-allowed}.hidden{display:none!important}
 #menu{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:linear-gradient(#09131bd9,#101820ee),repeating-linear-gradient(135deg,#1d3440 0 2px,#13232c 2px 6px)}.menu-card{width:min(560px,92vw);padding:30px;border:2px solid #b78e4b;border-radius:20px;background:#172630f2;box-shadow:0 20px 80px #000b;text-align:center}.logo{font-size:clamp(34px,7vw,62px);font-weight:900;color:#f0c66f;text-shadow:3px 4px #654c2b;margin:4px}.sub{color:#b6c6c8;margin:8px 0 25px}.menu-actions{display:grid;gap:11px;max-width:330px;margin:auto}.menu-actions button{padding:14px;font-size:17px}.tiny{font-size:12px;color:#8fa1a8;margin-top:18px;line-height:1.8}
 #game{height:100dvh;display:grid;grid-template-rows:58px 1fr 54px;background:#101820}.topbar,.bottombar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#172630;border-color:#354955}.topbar{border-bottom:1px solid #354955;justify-content:space-between}.bottombar{border-top:1px solid #354955;justify-content:center;flex-wrap:wrap}.brand{font-weight:bold;color:var(--gold)}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:6px 10px;background:#253743;border:1px solid #3c5260;border-radius:20px;font-size:12px}.layout{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;padding:10px}.world-wrap{position:relative;min-width:0;min-height:0;border:2px solid #405461;border-radius:13px;overflow:hidden;background:#75b5d0;box-shadow:inset 0 0 35px #0b263c}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.hint{position:absolute;bottom:12px;left:12px;padding:8px 11px;background:#101820d9;border:1px solid #667d82;border-radius:8px;font-size:12px;color:#e8e4d8;pointer-events:none}.side{min-height:0;display:flex;flex-direction:column;gap:9px}.panel{background:var(--panel);border:1px solid #40515c;border-radius:12px;padding:12px;min-height:0}.panel h3{margin:0 0 10px;color:var(--gold);font-size:15px}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}.tabs button{font-size:12px;padding:7px 9px}.tabs button.active{border-color:var(--gold);background:#59482c}.craft-panel{flex:1;overflow:hidden;display:flex;flex-direction:column}.search{width:100%;padding:10px;border-radius:8px;border:1px solid #536674;background:#101a22;color:white;margin-bottom:8px}.item-list{overflow:auto;display:grid;gap:7px;padding-left:3px}.item{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;text-align:right;padding:8px;background:#22333e;border:1px solid #394d59;border-radius:9px}.ico{font-size:25px;text-align:center}.item small{display:block;color:#aab8bf;font-size:11px;margin-top:4px;line-height:1.6}.item button{font-size:11px;padding:7px}.inventory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.slot{min-height:55px;background:#101b23;border:1px solid #3c505d;border-radius:7px;text-align:center;padding:5px;font-size:11px}.slot b{display:block;font-size:20px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.feed{max-height:85px;overflow:auto;color:#c5d0ce;font-size:11px;line-height:1.8}.modal{position:fixed;inset:0;background:#000a;z-index:8;display:grid;place-items:center;padding:15px}.modal-card{width:min(620px,96vw);max-height:85vh;overflow:auto;background:#172630;border:1px solid #b78e4b;border-radius:15px;padding:18px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{color:var(--gold);font-size:19px}.grid-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.equip{padding:10px;background:#22333e;border:1px solid #40515c;border-radius:9px;font-size:12px}.equip button{margin-top:7px;width:100%;font-size:11px}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:20;background:#182b32;border:1px solid var(--gold);padding:10px 16px;border-radius:9px;display:none}
-@media(max-width:850px){#game{grid-template-rows:auto 1fr auto}.topbar{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr;grid-template-rows:minmax(260px,1fr) auto;overflow:auto}.side{display:grid;grid-template-columns:1fr 1fr}.craft-panel{grid-column:1/-1;min-height:270px}.panel{padding:9px}.bottombar button{padding:7px;font-size:11px}}@media(max-width:480px){.side{grid-template-columns:1fr}.craft-panel{grid-column:auto}.layout{padding:6px}.stats{gap:4px}.pill{font-size:10px}}
+.touch-controls{position:absolute;right:12px;bottom:12px;display:flex;gap:10px;align-items:end;z-index:3}.touch-controls button{min-width:48px;min-height:46px;background:#172b35dd;border:1px solid #d5b66e;font-weight:bold;touch-action:none}.move-pad,.action-pad{display:flex;gap:6px}.action-pad{flex-direction:column}.touch-controls{direction:ltr}@media(min-width:851px){.touch-controls{opacity:.78}}@media(max-width:850px){#game{grid-template-rows:auto 1fr auto}.topbar{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr;grid-template-rows:minmax(260px,1fr) auto;overflow:auto}.side{display:grid;grid-template-columns:1fr 1fr}.craft-panel{grid-column:1/-1;min-height:270px}.panel{padding:9px}.bottombar button{padding:7px;font-size:11px}}@media(max-width:480px){.side{grid-template-columns:1fr}.craft-panel{grid-column:auto}.layout{padding:6px}.stats{gap:4px}.pill{font-size:10px}}
 </style>
 </head>
 <body>
-<div id="menu"><div class="menu-card"><div style="font-size:42px">🌲 🧪 ⛏️</div><div class="logo">دنیای علم</div><div class="sub">از یک جنگل ناشناخته تا تمدن تازه</div><div class="menu-actions"><button id="newGame">🌱 شروع جهان جدید</button><button id="continueGame">▶ ادامه ماجراجویی</button><button id="howBtn">📖 راهنمای بازی</button><button id="settingsBtn">⚙ تنظیمات</button></div><div class="tiny">نسخه ۲.۰ · دنیای پیکسلی اکتشاف و ساخت‌وساز<br>حرکت: WASD یا کلیدهای جهت‌دار · جمع‌آوری: E</div></div></div>
+<div id="menu"><div class="menu-card"><div style="font-size:42px">🌲 🧪 ⛏️</div><div class="logo">دنیای علم</div><div class="sub">از یک جنگل ناشناخته تا تمدن تازه</div><div class="menu-actions"><button id="newGame">🌱 شروع جهان جدید</button><button id="continueGame">▶ ادامه ماجراجویی</button><button id="howBtn">📖 راهنمای بازی</button><button id="settingsBtn">⚙ تنظیمات</button></div><div class="tiny">نسخه ۳.۰ · ماجراجویی از نمای横<br>حرکت: A / D · پرش: Space · جمع‌آوری: E</div></div></div>
 <div id="game" class="hidden">
 <header class="topbar"><div><span class="brand">🧪 دنیای علم</span> <span class="muted">| روز <b id="day">۱</b></span></div><div class="stats"><span class="pill">🪵 چوب: <b id="wood">0</b></span><span class="pill">🪨 سنگ: <b id="stone">0</b></span><span class="pill">🌿 گیاه: <b id="plant">0</b></span><span class="pill">🍓 غذا: <b id="food">0</b></span><span class="pill">⭐ دانش: <b id="xp">0</b></span></div><button id="menuBtn">☰ منو</button></header>
-<main class="layout"><section class="world-wrap"><canvas id="world"></canvas><div class="hint">حرکت: WASD / جهت‌ها · جمع‌آوری و تعامل: E · ساخت: از فهرست سمت چپ</div></section>
+<main class="layout"><section class="world-wrap"><canvas id="world"></canvas><div class="hint">حرکت: A / D یا ← / → · پرش: Space · جمع‌آوری: E</div></section>
 <aside class="side">
 <section class="panel"><h3>🎒 کوله‌پشتی</h3><div class="inventory-grid" id="inventory"></div><div class="muted" id="equipSummary" style="margin-top:7px">لباس: معمولی</div></section>
 <section class="panel"><h3>📜 دفترچه دانش</h3><div class="muted" id="objective">چوب و سنگ جمع کن و اولین ابزار خودت را بساز.</div><div class="feed" id="feed"></div></section>
@@ -62,10 +62,10 @@ const recipes=[
 ['قایق چوبی','🛶','ساختمان',['wood',14,'plant',4],'برای سفر روی آب','build']
 ];
 const names={wood:'چوب',stone:'سنگ',plant:'گیاه',food:'غذا',copper:'مس',iron:'آهن',gold:'طلا',leather:'چرم',glass:'شیشه'};
-let state,world=[],W=64,H=46,cam={x:0,y:0},tile=40,keys={},last=0,active='همه';
-const fresh=()=>({x:Math.floor(W/2),y:Math.floor(H/2),day:1,xp:0,inv:{wood:0,stone:0,plant:0,food:0,copper:0,iron:0,gold:0,leather:0,glass:0},crafted:{},worn:[],buildings:[],seed:Math.random(),tutorial:0});
+let state,world=[],W=180,H=46,cam={x:0,y:0},tile=40,keys={},last=0,active='همه',jumpLift=0,jumpVelocity=0;
+const fresh=()=>({x:Math.floor(W/2),y:H-13,day:1,xp:0,inv:{wood:0,stone:0,plant:0,food:0,copper:0,iron:0,gold:0,leather:0,glass:0},crafted:{},worn:[],buildings:[],seed:Math.random(),tutorial:0});
 function rand(x,y){let n=Math.sin(x*127.1+y*311.7+state.seed*999)*43758.5453;return n-Math.floor(n)}
-function gen(){world=[];for(let y=0;y<H;y++){world[y]=[];for(let x=0;x<W;x++){let r=rand(x,y),edge=x<2||y<2||x>W-3||y>H-3;let type=edge&&r>.4?'water':r<.10?'stone':r<.22?'tree':r<.27?'berry':r<.31?'ore':r<.34?'flower':'grass';world[y][x]=type}}world[state.y][state.x]='grass'}
+function gen(){world=[];const surface=H-13;for(let y=0;y<H;y++){world[y]=[];for(let x=0;x<W;x++){let r=rand(x,y),type='air';if(y===surface)type='grass';else if(y>surface&&y<surface+5)type='dirt';else if(y>=surface+5)type=(r>.86?'ore':'stone');if(y===surface-1){if(r<.10)type='tree';else if(r<.14)type='berry';else if(r<.18)type='flower'}if(x<3||x>W-4){if(y>=surface-1)type='water'}world[y][x]=type}}state.y=surface-1;if(world[state.y][state.x]!=='air')world[state.y][state.x]='air'}
 function log(s){let f=$('feed');f.innerHTML='<div>• '+s+'</div>'+f.innerHTML}
 function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1900)}
 function save(){localStorage.setItem('scienceWorldSave',JSON.stringify(state));toast('جهان ذخیره شد ✓')}
@@ -77,12 +77,12 @@ $('settingsBtn').onclick=()=>showModal('تنظیمات','<p>کیفیت تصوی�
 $('menuBtn').onclick=()=>{$('game').classList.add('hidden');$('menu').classList.remove('hidden');save()};
 function resize(){let r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.floor(r.width*devicePixelRatio));canvas.height=Math.max(1,Math.floor(r.height*devicePixelRatio));ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 window.addEventListener('resize',resize);
-function near(){let opts=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let x=state.x+dx,y=state.y+dy;if(x>=0&&y>=0&&x<W&&y<H&&world[y][x]!=='grass'&&world[y][x]!=='water')opts.push({x,y,t:world[y][x]})}return opts.sort((a,b)=>Math.hypot(a.x-state.x,a.y-state.y)-Math.hypot(b.x-state.x,b.y-state.y))[0]}
-function gather(){let p=near();if(!p){toast('چیزی برای جمع‌آوری نزدیکت نیست');return}let drops={tree:['wood',3],stone:['stone',2],berry:['food',2],ore:['copper',1],flower:['plant',2]};let d=drops[p.t];if(d){state.inv[d[0]]+=d[1];state.xp+=1;world[p.y][p.x]='grass';log(names[d[0]]+' +'+d[1]+' جمع کردی');renderUI()}else toast('این مورد قابل جمع‌آوری نیست')}
-function move(dx,dy){let x=Math.max(0,Math.min(W-1,state.x+dx)),y=Math.max(0,Math.min(H-1,state.y+dy));if(world[y][x]==='water'){toast('برای عبور از آب به پل یا قایق نیاز داری');return}state.x=x;state.y=y}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'&&!$('game').classList.contains('hidden'))gather();if(k==='escape')closeModal()});
+function near(){let opts=[];for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=1;dy++){let x=state.x+dx,y=state.y+dy;if(x>=0&&y>=0&&x<W&&y<H&&!['air','grass','dirt','water'].includes(world[y][x]))opts.push({x,y,t:world[y][x]})}return opts.sort((a,b)=>Math.abs(a.x-state.x)-Math.abs(b.x-state.x))[0]}
+function gather(){let p=near();if(!p){toast('چیزی برای جمع‌آوری نزدیکت نیست');return}let drops={tree:['wood',3],stone:['stone',2],ore:['copper',1],berry:['food',2],flower:['plant',2]};let d=drops[p.t];if(d){state.inv[d[0]]+=d[1];state.xp+=1;world[p.y][p.x]='grass';log(names[d[0]]+' +'+d[1]+' جمع کردی');renderUI()}else toast('این مورد قابل جمع‌آوری نیست')}
+function move(dx,dy=0){let x=Math.max(0,Math.min(W-1,state.x+dx));if(world[state.y][x]==='water'){toast('برای عبور از آب به پل یا قایق نیاز داری');return}state.x=x}function jump(){if(jumpLift===0){jumpVelocity=-10}}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'&&!$('game').classList.contains('hidden'))gather();if((k===' '||k==='w'||k==='arrowup')&&!$('game').classList.contains('hidden'))jump();if(k==='escape')closeModal()});
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function tick(){if(keys.w||keys.arrowup){move(0,-1);keys.w=keys.arrowup=false}else if(keys.s||keys.arrowdown){move(0,1);keys.s=keys.arrowdown=false}else if(keys.a||keys.arrowleft){move(-1,0);keys.a=keys.arrowleft=false}else if(keys.d||keys.arrowright){move(1,0);keys.d=keys.arrowright=false}}
+function tick(){if(keys.a||keys.arrowleft)move(-1);if(keys.d||keys.arrowright)move(1);if(keys[' ']||keys.w||keys.arrowup){jump();keys[' ']=keys.w=keys.arrowup=false}jumpVelocity+=.55;jumpLift+=jumpVelocity;if(jumpLift>0){jumpLift=0;jumpVelocity=0}}
 function drawTile(x,y,t,sx,sy){
 const s=tile,seed=rand(x,y),px=sx,py=sy;
 const grad=(a,b)=>{let g=ctx.createLinearGradient(px,py,px,py+s);g.addColorStop(0,a);g.addColorStop(1,b);return g};
@@ -122,34 +122,31 @@ ctx.fillStyle='#a95dcb';ctx.beginPath();ctx.arc(px+s*.5,py+s*.44,s*.07,0,Math.PI
 ctx.strokeStyle='#142d2630';ctx.lineWidth=1;ctx.strokeRect(px+.5,py+.5,s-1,s-1);
 }
 function draw(){
-let w=canvas.clientWidth,h=canvas.clientHeight,now=performance.now()/1000;
-ctx.clearRect(0,0,w,h);
-let sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#5aa6d2');sky.addColorStop(.58,'#b7dca8');sky.addColorStop(1,'#e0c58d');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-// distant hills and soft clouds
-for(let i=0;i<7;i++){let x=((i*197-cam.x*8)%(w+240)+w+240)%(w+240)-100;let y= h*.28+(i%3)*25;ctx.fillStyle=['#4f8e79','#548c70','#6a9c79'][i%3]+'aa';ctx.beginPath();ctx.ellipse(x,y+30,130,52,0,Math.PI,Math.PI*2);ctx.fill()}
-for(let i=0;i<5;i++){let x=((i*251+now*7-cam.x*2)%(w+180)+w+180)%(w+180)-90;let y=35+(i%3)*35;ctx.fillStyle='#ffffff88';ctx.beginPath();ctx.ellipse(x,y,34,10,0,0,Math.PI*2);ctx.ellipse(x+20,y-5,24,12,0,0,Math.PI*2);ctx.ellipse(x+42,y,28,9,0,0,Math.PI*2);ctx.fill()}
-let cols=Math.ceil(w/tile)+2,rows=Math.ceil(h/tile)+2;
-cam.x=Math.max(0,Math.min(W-cols,state.x-Math.floor(cols/2)));cam.y=Math.max(0,Math.min(H-rows,state.y-Math.floor(rows/2)));
-for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){let x=cam.x+xx,y=cam.y+yy,t=world[y]?.[x];if(!t)continue;let sx=xx*tile,sy=yy*tile;
-if(t==='grass'&&y>H*.63){ctx.fillStyle='#79563c';ctx.fillRect(sx,sy,tile,tile);ctx.fillStyle='#4d8c49';ctx.fillRect(sx,sy,tile,7);ctx.fillStyle='#9b7650';for(let k=0;k<4;k++){let q=(x*19+k*13)%tile;ctx.fillRect(sx+q,sy+15+(k%2)*10,3,2)}}
-else drawTile(x,y,t,sx,sy);
-if(t==='grass'&&rand(x+81,y+12)>.88){ctx.fillStyle='#b4d86c';ctx.fillRect(sx+8,sy+tile-10,2,7);ctx.fillRect(sx+14,sy+tile-8,2,5)}
+let w=canvas.clientWidth,h=canvas.clientHeight,now=performance.now()/1000;ctx.clearRect(0,0,w,h);
+let sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#53a7dc');sky.addColorStop(.58,'#b7e0f1');sky.addColorStop(1,'#e5d6a5');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+for(let i=0;i<7;i++){let x=((i*230-cam.x*5)%(w+300)+w+300)%(w+300)-120,y=h*.35+(i%3)*22;ctx.fillStyle=['#5b9c78','#438b70','#78aa7b'][i%3];ctx.beginPath();ctx.ellipse(x,y+30,150,62,0,Math.PI,Math.PI*2);ctx.fill()}
+for(let i=0;i<5;i++){let x=((i*240+now*9)%(w+180))-80,y=35+(i%3)*32;ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.ellipse(x,y,36,12,0,0,7);ctx.ellipse(x+25,y-7,25,14,0,0,7);ctx.ellipse(x+48,y,30,10,0,0,7);ctx.fill()}
+let cols=Math.ceil(w/tile)+2;cam.x=Math.max(0,Math.min(W-cols,state.x-Math.floor(cols/2)));let surface=H-13,groundY=h*.72;
+for(let xx=0;xx<cols;xx++){let x=cam.x+xx,sx=xx*tile;
+for(let yy=0;yy<10;yy++){let t=world[surface+yy]?.[x];if(!t)continue;let sy=groundY+yy*tile;
+ctx.fillStyle=yy===0?'#4c9b4e':yy<5?'#95633f':'#68727a';ctx.fillRect(sx,sy,tile,tile);
+ctx.fillStyle=yy===0?'#82ca61':yy<5?'#b47a4a':'#87949a';ctx.fillRect(sx,sy,tile,6);
+ctx.fillStyle='#0002';ctx.fillRect(sx+tile-3,sy,3,tile);
+if(t==='ore'){ctx.fillStyle='#dca36b';ctx.fillRect(sx+10,sy+17,9,7);ctx.fillRect(sx+25,sy+29,6,6)}
 }
-for(let b of state.buildings){let sx=(b.x-cam.x)*tile,sy=(b.y-cam.y)*tile;if(sx>-tile&&sy>-tile&&sx<w&&sy<h){ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(sx+tile/2,sy+tile*.87,tile*.4,tile*.12,0,0,Math.PI*2);ctx.fill();ctx.font=tile*.72+'px serif';ctx.textAlign='center';ctx.fillText(b.icon,sx+tile/2,sy+tile*.76)}}
-let px=(state.x-cam.x)*tile,py=(state.y-cam.y)*tile;
-// player shadow and detailed pixel adventurer
-ctx.fillStyle='#10231e66';ctx.beginPath();ctx.ellipse(px+tile/2,py+tile*.9,tile*.27,tile*.09,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#263f61';ctx.fillRect(px+tile*.27,py+tile*.48,tile*.46,tile*.34);
-ctx.fillStyle='#3d6c9a';ctx.fillRect(px+tile*.3,py+tile*.49,tile*.4,tile*.18);
-ctx.fillStyle='#d9a36f';ctx.fillRect(px+tile*.3,py+tile*.16,tile*.4,tile*.34);
-ctx.fillStyle='#f0c18c';ctx.fillRect(px+tile*.34,py+tile*.2,tile*.32,tile*.22);
-ctx.fillStyle='#5a3929';ctx.fillRect(px+tile*.25,py+tile*.1,tile*.5,tile*.14);ctx.fillRect(px+tile*.22,py+tile*.18,tile*.16,tile*.12);
-ctx.fillStyle='#27313c';ctx.fillRect(px+tile*.58,py+tile*.29,tile*.06,tile*.07);
-ctx.fillStyle='#e5c16e';ctx.fillRect(px+tile*.29,py+tile*.8,tile*.17,tile*.12);ctx.fillRect(px+tile*.54,py+tile*.8,tile*.17,tile*.12);
-ctx.fillStyle='#b9d6d5';ctx.fillRect(px+tile*.39,py+tile*.53,tile*.22,tile*.07);
-ctx.strokeStyle='#fff0b0';ctx.lineWidth=2;ctx.strokeRect(px+2,py+2,tile-4,tile-4);
-// subtle vignette
-let vg=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.2,w/2,h/2,Math.max(w,h)*.72);vg.addColorStop(0,'#0000');vg.addColorStop(1,'#14231c44');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+let t=world[surface-1]?.[x],sy=groundY-tile;
+if(t==='tree'){ctx.fillStyle='#65452e';ctx.fillRect(sx+tile*.43,sy+tile*.25,tile*.16,tile*.9);ctx.fillStyle='#24623d';ctx.beginPath();ctx.arc(sx+tile*.5,sy+tile*.22,tile*.46,0,7);ctx.fill();ctx.fillStyle='#37864c';ctx.beginPath();ctx.arc(sx+tile*.35,sy+tile*.12,tile*.28,0,7);ctx.fill();ctx.fillStyle='#6ebd62';ctx.beginPath();ctx.arc(sx+tile*.6,sy+tile*.05,tile*.22,0,7);ctx.fill()}
+if(t==='berry'||t==='flower'){ctx.fillStyle=t==='berry'?'#327c45':'#347b42';ctx.beginPath();ctx.arc(sx+tile/2,groundY-8,tile*.25,Math.PI,0);ctx.fill();ctx.fillStyle=t==='berry'?'#e6536c':'#f8e08a';for(let j=0;j<4;j++){ctx.beginPath();ctx.arc(sx+10+j*6,groundY-20-(j%2)*5,3,0,7);ctx.fill()}}
+}
+for(let b of state.buildings){let sx=(b.x-cam.x)*tile;if(sx>-tile&&sx<w){ctx.font=tile*.85+'px serif';ctx.textAlign='center';ctx.fillText(b.icon,sx+tile/2,groundY-8)}}
+let px=(state.x-cam.x)*tile,py=groundY-tile+jumpLift;
+ctx.fillStyle='#182a2466';ctx.beginPath();ctx.ellipse(px+tile/2,groundY-3,tile*.3,tile*.09,0,0,7);ctx.fill();
+ctx.fillStyle='#283f62';ctx.fillRect(px+tile*.27,py+tile*.43,tile*.46,tile*.48);ctx.fillStyle='#477eb0';ctx.fillRect(px+tile*.31,py+tile*.47,tile*.38,tile*.2);
+ctx.fillStyle='#dca879';ctx.fillRect(px+tile*.29,py+tile*.12,tile*.42,tile*.34);ctx.fillStyle='#f0c493';ctx.fillRect(px+tile*.34,py+tile*.17,tile*.31,tile*.2);
+ctx.fillStyle='#553829';ctx.fillRect(px+tile*.24,py+tile*.08,tile*.52,tile*.13);ctx.fillRect(px+tile*.2,py+tile*.16,tile*.14,tile*.12);
+ctx.fillStyle='#29343d';ctx.fillRect(px+tile*.59,py+tile*.27,tile*.06,tile*.06);
+ctx.fillStyle='#d7b76b';ctx.fillRect(px+tile*.28,py+tile*.87,tile*.18,tile*.12);ctx.fillRect(px+tile*.55,py+tile*.87,tile*.18,tile*.12);
+ctx.fillStyle='#ffffffaa';ctx.font='12px Tahoma';ctx.textAlign='center';ctx.fillText('◀  ▶ حرکت   Space پرش   E جمع‌آوری',w/2,22);
 }
 function loop(ts){if($('game').classList.contains('hidden'))return;if(ts-last>125){tick();last=ts;draw()}requestAnimationFrame(loop)}
 function renderUI(){$('day').textContent=state.day;$('wood').textContent=state.inv.wood;$('stone').textContent=state.inv.stone;$('plant').textContent=state.inv.plant;$('food').textContent=state.inv.food;$('xp').textContent=state.xp;$('inventory').innerHTML=Object.entries(state.inv).map(([k,v])=>'<div class="slot"><b>'+({wood:'🪵',stone:'🪨',plant:'🌿',food:'🍓',copper:'🟠',iron:'🔩',gold:'🪙',leather:'🟫',glass:'💎'}[k])+'</b>'+names[k]+'<br>'+v+'</div>').join('');$('equipSummary').textContent='پوشیده: '+(state.worn.length?state.worn.join('، '):'لباس معمولی');$('objective').textContent=state.tutorial===0?'هدف: ۴ چوب و ۲ سنگ جمع کن و یک تبر چوبی بساز.':state.tutorial===1?'آفرین! حالا یک خانه یا آتشدان بساز.':'به اکتشاف ادامه بده و دستورهای تازه را امتحان کن.'}
@@ -165,7 +162,7 @@ function closeModal(){$('modal').classList.add('hidden')}$('closeModal').onclick
 $('craftOpen').onclick=()=>{$('search').focus();toast('دستورها در کارگاه سمت راست هستند')};
 $('wearOpen').onclick=()=>{let arr=recipes.filter(r=>r[5]==='wear'||r[5]==='tool');showModal('لباس و تجهیزات','<div class="grid-items">'+arr.map(r=>'<div class="equip">'+r[1]+' <b>'+r[0]+'</b><br>تعداد ساخته‌شده: '+(state.crafted[r[0]]||0)+(r[5]==='wear'?'<button data-wear="'+r[0]+'" '+(!state.crafted[r[0]]?'disabled':'')+'>پوشیدن / برداشتن</button>':'')).join('')+'</div></div>');document.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{let n=b.dataset.wear;state.worn=state.worn.includes(n)?state.worn.filter(x=>x!==n):[...state.worn,n];renderUI();b.textContent=state.worn.includes(n)?'برداشتن':'پوشیدن / برداشتن';toast('تجهیزات به‌روزرسانی شد')})};
 $('mapOpen').onclick=()=>showModal('نقشه جهان','<p>🟩 جنگل و دشت · 🟦 آب · 🪨 سنگ · 🌳 درخت · 🍓 بوته خوراکی</p><p>موقعیت فعلی تو: '+state.x+' , '+state.y+'</p><p>نقشه در زمان حرکت با تو جابه‌جا می‌شود. برای کشف منابع، اطراف را بگرد.</p>');
-$('saveBtn').onclick=save;
+$('saveBtn').onclick=save;$('jumpBtn').onclick=jump;$('touchUse').onclick=gather;document.querySelectorAll('[data-move]').forEach(b=>{let dir=Number(b.dataset.move);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[dir<0?'a':'d']=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[dir<0?'a':'d']=false))});
 $('search').addEventListener('input',renderRecipes);
 })();
 </script></body></html>
