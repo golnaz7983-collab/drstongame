@@ -21,7 +21,7 @@
 <section class="panel"><h3>📜 دفترچه دانش</h3><div class="muted" id="objective">چوب و سنگ جمع کن و اولین ابزار خودت را بساز.</div><div class="feed" id="feed"></div></section>
 <section class="panel craft-panel"><h3>🛠️ کارگاه ساخت</h3><input class="search" id="search" placeholder="جست‌وجو: تبر، لباس، خانه..."><div class="tabs" id="tabs"></div><div class="item-list" id="recipes"></div></section>
 </aside></main>
-<footer class="bottombar"><button id="craftOpen">🧰 همه دستورها</button><button id="wearOpen">👕 لباس و تجهیزات</button><button id="mapOpen">🗺️ نقشه</button><button id="saveBtn">💾 ذخیره</button></footer>
+<footer class="bottombar"><button id="inventoryOpen">🎒 کوله‌پشتی</button><button id="craftOpen">🧰 همه دستورها</button><button id="wearOpen">👕 لباس و تجهیزات</button><button id="mapOpen">🗺️ نقشه</button><button id="saveBtn">💾 ذخیره</button></footer>
 </div>
 <div class="modal hidden" id="modal"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal">✕ بستن</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
 <script>
@@ -159,7 +159,7 @@ function renderRecipes(){let q=$('search').value.trim().toLowerCase();let list=r
 const cats=['همه','ابزار','مواد','ساختمان','لباس','دانش'];$('tabs').innerHTML=cats.map(c=>'<button data-cat="'+c+'" class="'+(c===active?'active':'')+'">'+c+'</button>').join('');$('tabs').onclick=e=>{if(e.target.dataset.cat){active=e.target.dataset.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));renderRecipes()}};$('search').oninput=renderRecipes;
 function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden')}
 function closeModal(){$('modal').classList.add('hidden')}$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
-$('craftOpen').onclick=()=>{$('search').focus();toast('دستورها در کارگاه سمت راست هستند')};
+$('inventoryOpen').onclick=()=>showModal('کوله‌پشتی و منابع','<div class="grid-items">'+Object.entries(state.inv).map(([k,v])=>'<div class="equip"><b>'+names[k]+'</b><p>'+v+' عدد</p></div>').join('')+'</div>');$('craftOpen').onclick=()=>{$('search').focus();toast('دستورها در کارگاه سمت راست هستند')};
 $('wearOpen').onclick=()=>{let arr=recipes.filter(r=>r[5]==='wear'||r[5]==='tool');showModal('لباس و تجهیزات','<div class="grid-items">'+arr.map(r=>'<div class="equip">'+r[1]+' <b>'+r[0]+'</b><br>تعداد ساخته‌شده: '+(state.crafted[r[0]]||0)+(r[5]==='wear'?'<button data-wear="'+r[0]+'" '+(!state.crafted[r[0]]?'disabled':'')+'>پوشیدن / برداشتن</button>':'')).join('')+'</div></div>');document.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{let n=b.dataset.wear;state.worn=state.worn.includes(n)?state.worn.filter(x=>x!==n):[...state.worn,n];renderUI();b.textContent=state.worn.includes(n)?'برداشتن':'پوشیدن / برداشتن';toast('تجهیزات به‌روزرسانی شد')})};
 $('mapOpen').onclick=()=>showModal('نقشه جهان','<p>🟩 جنگل و دشت · 🟦 آب · 🪨 سنگ · 🌳 درخت · 🍓 بوته خوراکی</p><p>موقعیت فعلی تو: '+state.x+' , '+state.y+'</p><p>نقشه در زمان حرکت با تو جابه‌جا می‌شود. برای کشف منابع، اطراف را بگرد.</p>');
 $('saveBtn').onclick=save;$('jumpBtn').onclick=jump;$('touchUse').onclick=gather;document.querySelectorAll('[data-move]').forEach(b=>{let dir=Number(b.dataset.move);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[dir<0?'a':'d']=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[dir<0?'a':'d']=false))});
