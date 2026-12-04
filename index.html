@@ -65,7 +65,7 @@ const names={wood:'چوب',stone:'سنگ',plant:'گیاه',food:'غذا',copper:
 let state,world=[],W=180,H=46,cam={x:0,y:0},tile=40,keys={},last=0,active='همه',jumpLift=0,jumpVelocity=0;
 const fresh=()=>({x:Math.floor(W/2),y:H-13,day:1,xp:0,inv:{wood:0,stone:0,plant:0,food:0,copper:0,iron:0,gold:0,leather:0,glass:0},crafted:{},worn:[],buildings:[],seed:Math.random(),tutorial:0});
 function rand(x,y){let n=Math.sin(x*127.1+y*311.7+state.seed*999)*43758.5453;return n-Math.floor(n)}
-function gen(){world=[];const surface=H-13;for(let y=0;y<H;y++){world[y]=[];for(let x=0;x<W;x++){let r=rand(x,y),type='air';if(y===surface)type='grass';else if(y>surface&&y<surface+5)type='dirt';else if(y>=surface+5)type=(r>.86?'ore':'stone');if(y===surface-1){if(r<.10)type='tree';else if(r<.14)type='berry';else if(r<.18)type='flower'}if(x<3||x>W-4){if(y>=surface-1)type='water'}world[y][x]=type}}state.y=surface-1;if(world[state.y][state.x]!=='air')world[state.y][state.x]='air'}
+function gen(){world=[];const surface=H-13;for(let y=0;y<H;y++){world[y]=[];for(let x=0;x<W;x++){let r=rand(x,y),type='air';if(y===surface)type='grass';else if(y>surface&&y<surface+5)type='dirt';else if(y>=surface+5)type=(r>.86?'ore':'stone');if(y===surface-1){if(x%11===3||x%17===8||r<.075)type='tree';else if(r<.13)type='berry';else if(r<.19)type='flower'}if(x<3||x>W-4){if(y>=surface-1)type='water'}world[y][x]=type}}state.y=surface-1;for(let x=Math.max(0,state.x-2);x<=Math.min(W-1,state.x+2);x++)if(world[state.y][x]==='tree'||world[state.y][x]==='berry'||world[state.y][x]==='flower')world[state.y][x]='air';}
 function log(s){let f=$('feed');f.innerHTML='<div>• '+s+'</div>'+f.innerHTML}
 function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1900)}
 function save(){localStorage.setItem('scienceWorldSave',JSON.stringify(state));toast('جهان ذخیره شد ✓')}
@@ -79,10 +79,10 @@ function resize(){let r=canvas.getBoundingClientRect();canvas.width=Math.max(1,M
 window.addEventListener('resize',resize);
 function near(){let opts=[];for(let dx=-2;dx<=2;dx++)for(let dy=-2;dy<=1;dy++){let x=state.x+dx,y=state.y+dy;if(x>=0&&y>=0&&x<W&&y<H&&!['air','grass','dirt','water'].includes(world[y][x]))opts.push({x,y,t:world[y][x]})}return opts.sort((a,b)=>Math.abs(a.x-state.x)-Math.abs(b.x-state.x))[0]}
 function gather(){let p=near();if(!p){toast('چیزی برای جمع‌آوری نزدیکت نیست');return}let drops={tree:['wood',3],stone:['stone',2],ore:['copper',1],berry:['food',2],flower:['plant',2]};let d=drops[p.t];if(d){state.inv[d[0]]+=d[1];state.xp+=1;world[p.y][p.x]='grass';log(names[d[0]]+' +'+d[1]+' جمع کردی');renderUI()}else toast('این مورد قابل جمع‌آوری نیست')}
-function move(dx,dy=0){let x=Math.max(0,Math.min(W-1,state.x+dx));if(world[state.y][x]==='water'){toast('برای عبور از آب به پل یا قایق نیاز داری');return}state.x=x}function jump(){if(jumpLift===0){jumpVelocity=-10}}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'&&!$('game').classList.contains('hidden'))gather();if((k===' '||k==='w'||k==='arrowup')&&!$('game').classList.contains('hidden'))jump();if(k==='escape')closeModal()});
+function move(dx){let x=Math.max(0,Math.min(W-1,state.x+dx));if(world[state.y][x]==='water'){toast('برای عبور از آب به پل یا قایق نیاز داری');return}state.x=x;draw()}function jump(){if(jumpLift===0){jumpVelocity=-11}}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if($('game').classList.contains('hidden'))return;if((k==='a'||k==='arrowleft')&&!e.repeat)move(-1);if((k==='d'||k==='arrowright')&&!e.repeat)move(1);if((k===' '||k==='w'||k==='arrowup')&&!e.repeat)jump();keys[k]=true;if(k==='e'&&!e.repeat)gather();if(k==='escape')closeModal()});
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-function tick(){if(keys.a||keys.arrowleft)move(-1);if(keys.d||keys.arrowright)move(1);if(keys[' ']||keys.w||keys.arrowup){jump();keys[' ']=keys.w=keys.arrowup=false}jumpVelocity+=.55;jumpLift+=jumpVelocity;if(jumpLift>0){jumpLift=0;jumpVelocity=0}}
+function tick(){jumpVelocity+=.58;jumpLift+=jumpVelocity;if(jumpLift>0){jumpLift=0;jumpVelocity=0}}
 function drawTile(x,y,t,sx,sy){
 const s=tile,seed=rand(x,y),px=sx,py=sy;
 const grad=(a,b)=>{let g=ctx.createLinearGradient(px,py,px,py+s);g.addColorStop(0,a);g.addColorStop(1,b);return g};
@@ -148,7 +148,7 @@ ctx.fillStyle='#29343d';ctx.fillRect(px+tile*.59,py+tile*.27,tile*.06,tile*.06);
 ctx.fillStyle='#d7b76b';ctx.fillRect(px+tile*.28,py+tile*.87,tile*.18,tile*.12);ctx.fillRect(px+tile*.55,py+tile*.87,tile*.18,tile*.12);
 ctx.fillStyle='#ffffffaa';ctx.font='12px Tahoma';ctx.textAlign='center';ctx.fillText('◀  ▶ حرکت   Space پرش   E جمع‌آوری',w/2,22);
 }
-function loop(ts){if($('game').classList.contains('hidden'))return;if(ts-last>125){tick();last=ts;draw()}requestAnimationFrame(loop)}
+function loop(ts){if($('game').classList.contains('hidden'))return;if(ts-last>32){tick();last=ts;draw()}requestAnimationFrame(loop)}
 function renderUI(){$('day').textContent=state.day;$('wood').textContent=state.inv.wood;$('stone').textContent=state.inv.stone;$('plant').textContent=state.inv.plant;$('food').textContent=state.inv.food;$('xp').textContent=state.xp;$('inventory').innerHTML=Object.entries(state.inv).map(([k,v])=>'<div class="slot"><b>'+({wood:'🪵',stone:'🪨',plant:'🌿',food:'🍓',copper:'🟠',iron:'🔩',gold:'🪙',leather:'🟫',glass:'💎'}[k])+'</b>'+names[k]+'<br>'+v+'</div>').join('');$('equipSummary').textContent='پوشیده: '+(state.worn.length?state.worn.join('، '):'لباس معمولی');$('objective').textContent=state.tutorial===0?'هدف: ۴ چوب و ۲ سنگ جمع کن و یک تبر چوبی بساز.':state.tutorial===1?'آفرین! حالا یک خانه یا آتشدان بساز.':'به اکتشاف ادامه بده و دستورهای تازه را امتحان کن.'}
 function requirements(arr){let out=[];for(let i=0;i<arr.length;i+=2)out.push([arr[i],arr[i+1]]);return out}
 function can(arr){return requirements(arr).every(([k,n])=>(state.inv[k]||0)>=n)}
