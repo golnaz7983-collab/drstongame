@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دنیای علم | ماجراجویی و بقا</title>
+<style>
+:root{--gold:#e8bd62;--ink:#111923;--panel:#1b2935;--line:#40515c;--muted:#a8b5bd;--green:#78bd83}
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#f4f1e8;font-family:Tahoma,Arial,sans-serif;overflow:hidden}button,input{font:inherit}button{cursor:pointer;border:1px solid #536674;background:#293b48;color:#f7f1df;border-radius:9px;padding:9px 13px}button:hover{border-color:var(--gold);background:#354b59}button:disabled{opacity:.35;cursor:not-allowed}.hidden{display:none!important}
+#menu{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:linear-gradient(#09131bd9,#101820ee),repeating-linear-gradient(135deg,#1d3440 0 2px,#13232c 2px 6px)}.menu-card{width:min(560px,92vw);padding:30px;border:2px solid #b78e4b;border-radius:20px;background:#172630f2;box-shadow:0 20px 80px #000b;text-align:center}.logo{font-size:clamp(34px,7vw,62px);font-weight:900;color:#f0c66f;text-shadow:3px 4px #654c2b;margin:4px}.sub{color:#b6c6c8;margin:8px 0 25px}.menu-actions{display:grid;gap:11px;max-width:330px;margin:auto}.menu-actions button{padding:14px;font-size:17px}.tiny{font-size:12px;color:#8fa1a8;margin-top:18px;line-height:1.8}
+#game{height:100dvh;display:grid;grid-template-rows:58px 1fr 54px;background:#101820}.topbar,.bottombar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#172630;border-color:#354955}.topbar{border-bottom:1px solid #354955;justify-content:space-between}.bottombar{border-top:1px solid #354955;justify-content:center;flex-wrap:wrap}.brand{font-weight:bold;color:var(--gold)}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:6px 10px;background:#253743;border:1px solid #3c5260;border-radius:20px;font-size:12px}.layout{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;padding:10px}.world-wrap{position:relative;min-width:0;min-height:0;border:2px solid #405461;border-radius:13px;overflow:hidden;background:#5d8a56}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.hint{position:absolute;bottom:12px;left:12px;padding:8px 11px;background:#101820d9;border:1px solid #667d82;border-radius:8px;font-size:12px;color:#e8e4d8;pointer-events:none}.side{min-height:0;display:flex;flex-direction:column;gap:9px}.panel{background:var(--panel);border:1px solid #40515c;border-radius:12px;padding:12px;min-height:0}.panel h3{margin:0 0 10px;color:var(--gold);font-size:15px}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}.tabs button{font-size:12px;padding:7px 9px}.tabs button.active{border-color:var(--gold);background:#59482c}.craft-panel{flex:1;overflow:hidden;display:flex;flex-direction:column}.search{width:100%;padding:10px;border-radius:8px;border:1px solid #536674;background:#101a22;color:white;margin-bottom:8px}.item-list{overflow:auto;display:grid;gap:7px;padding-left:3px}.item{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;text-align:right;padding:8px;background:#22333e;border:1px solid #394d59;border-radius:9px}.ico{font-size:25px;text-align:center}.item small{display:block;color:#aab8bf;font-size:11px;margin-top:4px;line-height:1.6}.item button{font-size:11px;padding:7px}.inventory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.slot{min-height:55px;background:#101b23;border:1px solid #3c505d;border-radius:7px;text-align:center;padding:5px;font-size:11px}.slot b{display:block;font-size:20px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.feed{max-height:85px;overflow:auto;color:#c5d0ce;font-size:11px;line-height:1.8}.modal{position:fixed;inset:0;background:#000a;z-index:8;display:grid;place-items:center;padding:15px}.modal-card{width:min(620px,96vw);max-height:85vh;overflow:auto;background:#172630;border:1px solid #b78e4b;border-radius:15px;padding:18px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal-head h2{color:var(--gold);font-size:19px}.grid-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.equip{padding:10px;background:#22333e;border:1px solid #40515c;border-radius:9px;font-size:12px}.equip button{margin-top:7px;width:100%;font-size:11px}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:20;background:#182b32;border:1px solid var(--gold);padding:10px 16px;border-radius:9px;display:none}
+@media(max-width:850px){#game{grid-template-rows:auto 1fr auto}.topbar{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr;grid-template-rows:minmax(260px,1fr) auto;overflow:auto}.side{display:grid;grid-template-columns:1fr 1fr}.craft-panel{grid-column:1/-1;min-height:270px}.panel{padding:9px}.bottombar button{padding:7px;font-size:11px}}@media(max-width:480px){.side{grid-template-columns:1fr}.craft-panel{grid-column:auto}.layout{padding:6px}.stats{gap:4px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="menu"><div class="menu-card"><div style="font-size:42px">🌲 🧪 ⛏️</div><div class="logo">دنیای علم</div><div class="sub">از یک جنگل ناشناخته تا تمدن تازه</div><div class="menu-actions"><button id="newGame">🌱 شروع جهان جدید</button><button id="continueGame">▶ ادامه ماجراجویی</button><button id="howBtn">📖 راهنمای بازی</button><button id="settingsBtn">⚙ تنظیمات</button></div><div class="tiny">نسخه ۱.۰ · بازی دوبعدی ساخت‌وساز و اکتشاف<br>حرکت: WASD یا کلیدهای جهت‌دار · جمع‌آوری: E</div></div></div>
+<div id="game" class="hidden">
+<header class="topbar"><div><span class="brand">🧪 دنیای علم</span> <span class="muted">| روز <b id="day">۱</b></span></div><div class="stats"><span class="pill">🪵 چوب: <b id="wood">0</b></span><span class="pill">🪨 سنگ: <b id="stone">0</b></span><span class="pill">🌿 گیاه: <b id="plant">0</b></span><span class="pill">🍓 غذا: <b id="food">0</b></span><span class="pill">⭐ دانش: <b id="xp">0</b></span></div><button id="menuBtn">☰ منو</button></header>
+<main class="layout"><section class="world-wrap"><canvas id="world"></canvas><div class="hint">حرکت: WASD / جهت‌ها · جمع‌آوری و تعامل: E · ساخت: از فهرست سمت چپ</div></section>
+<aside class="side">
+<section class="panel"><h3>🎒 کوله‌پشتی</h3><div class="inventory-grid" id="inventory"></div><div class="muted" id="equipSummary" style="margin-top:7px">لباس: معمولی</div></section>
+<section class="panel"><h3>📜 دفترچه دانش</h3><div class="muted" id="objective">چوب و سنگ جمع کن و اولین ابزار خودت را بساز.</div><div class="feed" id="feed"></div></section>
+<section class="panel craft-panel"><h3>🛠️ کارگاه ساخت</h3><input class="search" id="search" placeholder="جست‌وجو: تبر، لباس، خانه..."><div class="tabs" id="tabs"></div><div class="item-list" id="recipes"></div></section>
+</aside></main>
+<footer class="bottombar"><button id="craftOpen">🧰 همه دستورها</button><button id="wearOpen">👕 لباس و تجهیزات</button><button id="mapOpen">🗺️ نقشه</button><button id="saveBtn">💾 ذخیره</button></footer>
+</div>
+<div class="modal hidden" id="modal"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle"></h2><button id="closeModal">✕ بستن</button></div><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext('2d');
+const recipes=[
+['تبر چوبی','🪓','ابزار',['wood',4,'stone',2],'ابزار اولیه برای جمع‌آوری سریع‌تر چوب','tool'],
+['تبر سنگی','🪓','ابزار',['wood',3,'stone',6],'تبر مقاوم‌تر برای ماجراجویی','tool'],
+['تبر مسی','🪓','ابزار',['wood',2,'stone',4,'copper',5],'ابزار فلزی پیشرفته','tool'],
+['تبر آهنی','🪓','ابزار',['wood',2,'iron',6],'تبر بادوام و قدرتمند','tool'],
+['تبر طلایی','🪓','ابزار',['wood',2,'gold',5],'تبر کمیاب و تزئینی','tool'],
+['کلنگ چوبی','⛏️','ابزار',['wood',5],'برای شروع استخراج','tool'],
+['کلنگ سنگی','⛏️','ابزار',['wood',3,'stone',5],'برای سنگ‌های سخت‌تر','tool'],
+['بیل سنگی','🥄','ابزار',['wood',2,'stone',4],'برای آماده‌کردن زمین','tool'],
+['شمش مس','🟠','مواد',['copper',3,'wood',1],'ماده اولیه ساخت ابزار','material'],
+['شمش آهن','🔩','مواد',['iron',3,'wood',1],'فلز کاربردی کارگاه','material'],
+['طناب','🪢','مواد',['plant',4],'برای ابزار و سازه‌ها','material'],
+['تخته چوب','🪵','مواد',['wood',2],'چوب آماده ساخت‌وساز','material'],
+['مشعل','🔥','ابزار',['wood',2,'plant',1],'روشنایی شب','tool'],
+['آتشدان','🔥','ساختمان',['wood',5,'stone',4],'اردوگاه امن و روشن','build'],
+['خانه چوبی','🏠','ساختمان',['wood',18,'stone',5],'پناهگاه کوچک در جنگل','build'],
+['کارگاه','🛠️','ساختمان',['wood',12,'stone',8],'محل ساخت ابزارهای پیشرفته','build'],
+['کوره','♨️','ساختمان',['stone',12,'wood',6],'برای فرآوری مواد معدنی در بازی','build'],
+['مزرعه کوچک','🌱','ساختمان',['wood',5,'plant',8],'تولید خوراک در گذر زمان','build'],
+['پل چوبی','🌉','ساختمان',['wood',10],'عبور از مسیرهای آبی کم‌عمق','build'],
+['دیوار چوبی','🪚','ساختمان',['wood',4],'بخشی از پایگاه خودت','build'],
+['کوله‌پشتی','🎒','لباس',['wood',2,'plant',8],'افزایش ظرفیت نمایشی تجهیزات','wear'],
+['لباس گیاهی','👕','لباس',['plant',10],'لباس ساده طبیعت‌گردی','wear'],
+['لباس چرمی','🧥','لباس',['leather',6,'plant',3],'لباس مقاوم‌تر','wear'],
+['کلاه ماجراجو','🧢','لباس',['plant',5,'leather',2],'کلاه سبک','wear'],
+['چکمه','🥾','لباس',['leather',4,'plant',2],'کفش مناسب مسیرهای طولانی','wear'],
+['دستکش','🧤','لباس',['leather',3,'plant',2],'دستکش کار','wear'],
+['عینک دانشمند','🥽','لباس',['glass',2,'copper',1],'ظاهر دانشمند آزمایشگاه','wear'],
+['میز تحقیق','🔬','دانش',['wood',8,'stone',5,'copper',2],'برای بازکردن دستورهای علمی','science'],
+['آزمایشگاه','🧪','دانش',['wood',15,'stone',12,'iron',4],'پایگاه پیشرفت علمی','science'],
+['چراغ','💡','دانش',['copper',3,'glass',2,'wood',2],'روشنایی پایگاه','science'],
+['دوربین ساده','📷','دانش',['copper',4,'glass',3,'wood',2],'ابزار اکتشاف','science'],
+['قایق چوبی','🛶','ساختمان',['wood',14,'plant',4],'برای سفر روی آب','build']
+];
+const names={wood:'چوب',stone:'سنگ',plant:'گیاه',food:'غذا',copper:'مس',iron:'آهن',gold:'طلا',leather:'چرم',glass:'شیشه'};
+let state,world=[],W=64,H=46,cam={x:0,y:0},tile=40,keys={},last=0,active='همه';
+const fresh=()=>({x:Math.floor(W/2),y:Math.floor(H/2),day:1,xp:0,inv:{wood:0,stone:0,plant:0,food:0,copper:0,iron:0,gold:0,leather:0,glass:0},crafted:{},worn:[],buildings:[],seed:Math.random(),tutorial:0});
+function rand(x,y){let n=Math.sin(x*127.1+y*311.7+state.seed*999)*43758.5453;return n-Math.floor(n)}
+function gen(){world=[];for(let y=0;y<H;y++){world[y]=[];for(let x=0;x<W;x++){let r=rand(x,y),edge=x<2||y<2||x>W-3||y>H-3;let type=edge&&r>.4?'water':r<.10?'stone':r<.22?'tree':r<.27?'berry':r<.31?'ore':r<.34?'flower':'grass';world[y][x]=type}}world[state.y][state.x]='grass'}
+function log(s){let f=$('feed');f.innerHTML='<div>• '+s+'</div>'+f.innerHTML}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',1900)}
+function save(){localStorage.setItem('scienceWorldSave',JSON.stringify(state));toast('جهان ذخیره شد ✓')}
+function load(){try{let s=JSON.parse(localStorage.getItem('scienceWorldSave'));if(s){state=s;return true}}catch(e){}return false}
+function start(isNew){if(isNew){state=fresh();gen();log('به دنیای تازه خوش آمدی! اطراف را بگرد و منابع جمع کن.')}else if(!load()){state=fresh();gen();toast('ذخیره‌ای پیدا نشد؛ جهان تازه ساخته شد.')}else{gen();toast('جهان قبلی بارگذاری شد.')}$('menu').classList.add('hidden');$('game').classList.remove('hidden');resize();renderUI();requestAnimationFrame(loop)}
+$('newGame').onclick=()=>start(true);$('continueGame').onclick=()=>start(false);
+$('howBtn').onclick=()=>showModal('راهنمای بازی','<p>با کلیدهای <b>W A S D</b> یا کلیدهای جهت‌دار حرکت کن. کنار درخت، سنگ یا گیاه بایست و <b>E</b> بزن تا جمع‌آوری شود.</p><p>در کارگاه ساخت، نام وسیله را جست‌وجو کن، مواد لازم را ببین و اگر مواد کافی داشتی روی ساخت بزن. لباس‌های ساخته‌شده را از بخش لباس بپوش.</p><p>جهان فعلاً یک نسخه اولیه قابل‌بازی است؛ پیشرفتت را با دکمه ذخیره نگه دار.</p>');
+$('settingsBtn').onclick=()=>showModal('تنظیمات','<p>کیفیت تصویر: <select id="quality"><option>بالا</option><option>متوسط</option><option>پایین</option></select></p><p>برای بزرگ‌نمایی از کلیدهای + و - مرورگر استفاده کن. بازی با اندازه صفحه سازگار می‌شود.</p>');
+$('menuBtn').onclick=()=>{$('game').classList.add('hidden');$('menu').classList.remove('hidden');save()};
+function resize(){let r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.floor(r.width*devicePixelRatio));canvas.height=Math.max(1,Math.floor(r.height*devicePixelRatio));ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+window.addEventListener('resize',resize);
+function near(){let opts=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let x=state.x+dx,y=state.y+dy;if(x>=0&&y>=0&&x<W&&y<H&&world[y][x]!=='grass'&&world[y][x]!=='water')opts.push({x,y,t:world[y][x]})}return opts.sort((a,b)=>Math.hypot(a.x-state.x,a.y-state.y)-Math.hypot(b.x-state.x,b.y-state.y))[0]}
+function gather(){let p=near();if(!p){toast('چیزی برای جمع‌آوری نزدیکت نیست');return}let drops={tree:['wood',3],stone:['stone',2],berry:['food',2],ore:['copper',1],flower:['plant',2]};let d=drops[p.t];if(d){state.inv[d[0]]+=d[1];state.xp+=1;world[p.y][p.x]='grass';log(names[d[0]]+' +'+d[1]+' جمع کردی');renderUI()}else toast('این مورد قابل جمع‌آوری نیست')}
+function move(dx,dy){let x=Math.max(0,Math.min(W-1,state.x+dx)),y=Math.max(0,Math.min(H-1,state.y+dy));if(world[y][x]==='water'){toast('برای عبور از آب به پل یا قایق نیاز داری');return}state.x=x;state.y=y}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();keys[k]=true;if(k==='e'&&!$('game').classList.contains('hidden'))gather();if(k==='escape')closeModal()});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function tick(){if(keys.w||keys.arrowup){move(0,-1);keys.w=keys.arrowup=false}else if(keys.s||keys.arrowdown){move(0,1);keys.s=keys.arrowdown=false}else if(keys.a||keys.arrowleft){move(-1,0);keys.a=keys.arrowleft=false}else if(keys.d||keys.arrowright){move(1,0);keys.d=keys.arrowright=false}}
+function drawTile(x,y,t,sx,sy){let colors={grass:'#6f9d59',tree:'#49784a',stone:'#929a9a',berry:'#6f9855',ore:'#7d8b87',flower:'#83a95d',water:'#4386a0'};ctx.fillStyle=colors[t]||'#6f9d59';ctx.fillRect(sx,sy,tile,tile);ctx.fillStyle='#ffffff0b';ctx.fillRect(sx,sy,tile,tile);
+if(t==='tree'){ctx.fillStyle='#68482f';ctx.fillRect(sx+tile*.43,sy+tile*.48,tile*.16,tile*.43);ctx.fillStyle='#245c3c';ctx.fillRect(sx+tile*.15,sy+tile*.08,tile*.7,tile*.58);ctx.fillStyle='#367849';ctx.fillRect(sx+tile*.25,sy+tile*.02,tile*.5,tile*.42)}
+if(t==='stone'||t==='ore'){ctx.fillStyle=t==='ore'?'#d18b53':'#bcc4c1';ctx.beginPath();ctx.moveTo(sx+tile*.2,sy+tile*.75);ctx.lineTo(sx+tile*.3,sy+tile*.3);ctx.lineTo(sx+tile*.62,sy+tile*.15);ctx.lineTo(sx+tile*.85,sy+tile*.6);ctx.lineTo(sx+tile*.7,sy+tile*.85);ctx.fill()}
+if(t==='berry'){ctx.fillStyle='#326a3c';ctx.beginPath();ctx.arc(sx+tile/2,sy+tile/2,tile*.3,0,7);ctx.fill();ctx.fillStyle='#d85a61';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(sx+tile*(.3+(i%2)*.35),sy+tile*(.35+Math.floor(i/2)*.28),tile*.07,0,7);ctx.fill()}}
+if(t==='flower'){ctx.fillStyle='#f1d477';ctx.beginPath();ctx.arc(sx+tile/2,sy+tile/2,tile*.14,0,7);ctx.fill()}
+}
+function draw(){let w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);let cols=Math.ceil(w/tile)+2,rows=Math.ceil(h/tile)+2;cam.x=Math.max(0,Math.min(W-cols,state.x-Math.floor(cols/2)));cam.y=Math.max(0,Math.min(H-rows,state.y-Math.floor(rows/2)));for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){let x=cam.x+xx,y=cam.y+yy;if(world[y]?.[x])drawTile(x,y,world[y][x],xx*tile,yy*tile)}
+for(let b of state.buildings){let sx=(b.x-cam.x)*tile,sy=(b.y-cam.y)*tile;if(sx>-tile&&sy>-tile&&sx<w&&sy<h){ctx.font=tile*.72+'px serif';ctx.textAlign='center';ctx.fillText(b.icon,sx+tile/2,sy+tile*.76)}}
+let px=(state.x-cam.x)*tile,py=(state.y-cam.y)*tile;ctx.fillStyle='#293746';ctx.fillRect(px+tile*.25,py+tile*.42,tile*.5,tile*.48);ctx.fillStyle='#e7b98c';ctx.fillRect(px+tile*.28,py+tile*.12,tile*.44,tile*.38);ctx.fillStyle='#49372c';ctx.fillRect(px+tile*.25,py+tile*.1,tile*.5,tile*.13);ctx.fillStyle='#fff';ctx.fillRect(px+tile*.58,py+tile*.26,tile*.06,tile*.06);ctx.strokeStyle='#f6d57e';ctx.lineWidth=2;ctx.strokeRect(px+2,py+2,tile-4,tile-4)}
+function loop(ts){if($('game').classList.contains('hidden'))return;if(ts-last>125){tick();last=ts;draw()}requestAnimationFrame(loop)}
+function renderUI(){$('day').textContent=state.day;$('wood').textContent=state.inv.wood;$('stone').textContent=state.inv.stone;$('plant').textContent=state.inv.plant;$('food').textContent=state.inv.food;$('xp').textContent=state.xp;$('inventory').innerHTML=Object.entries(state.inv).map(([k,v])=>'<div class="slot"><b>'+({wood:'🪵',stone:'🪨',plant:'🌿',food:'🍓',copper:'🟠',iron:'🔩',gold:'🪙',leather:'🟫',glass:'💎'}[k])+'</b>'+names[k]+'<br>'+v+'</div>').join('');$('equipSummary').textContent='پوشیده: '+(state.worn.length?state.worn.join('، '):'لباس معمولی');$('objective').textContent=state.tutorial===0?'هدف: ۴ چوب و ۲ سنگ جمع کن و یک تبر چوبی بساز.':state.tutorial===1?'آفرین! حالا یک خانه یا آتشدان بساز.':'به اکتشاف ادامه بده و دستورهای تازه را امتحان کن.'}
+function requirements(arr){let out=[];for(let i=0;i<arr.length;i+=2)out.push([arr[i],arr[i+1]]);return out}
+function can(arr){return requirements(arr).every(([k,n])=>(state.inv[k]||0)>=n)}
+function craft(r){let [name,icon,cat,req,desc,type]=r;if(!can(req)){toast('مواد اولیه کافی نیست');return}requirements(req).forEach(([k,n])=>state.inv[k]-=n);state.crafted[name]=(state.crafted[name]||0)+1;state.xp+=type==='science'?8:2;
+if(type==='build'){state.buildings.push({x:state.x+Math.round(Math.random()*2-1),y:state.y+Math.round(Math.random()*2-1),icon,name});}
+if(type==='wear'||type==='tool'||type==='material'){}if(state.inv.wood>=4&&state.inv.stone>=2)state.tutorial=1;if(state.crafted['خانه چوبی']||state.crafted['آتشدان'])state.tutorial=2;log(name+' ساخته شد '+icon);renderUI();renderRecipes();toast(name+' ساخته شد!')}
+function renderRecipes(){let q=$('search').value.trim().toLowerCase();let list=recipes.filter(r=>(active==='همه'||r[2]===active)&&(!q||r[0].toLowerCase().includes(q)||r[4].toLowerCase().includes(q)));$('recipes').innerHTML=list.map((r)=>{let ok=can(r[3]),req=requirements(r[3]).map(([k,n])=>names[k]+' '+n+' ('+(state.inv[k]||0)+')').join('، ');return '<div class="item"><div class="ico">'+r[1]+'</div><div><b>'+r[0]+'</b><small>'+r[4]+'<br>نیاز: '+req+'</small></div><button '+(!ok?'disabled':'')+' data-craft="'+r[0]+'">ساخت</button></div>'}).join('')||'<div class="muted">موردی پیدا نشد.</div>';document.querySelectorAll('[data-craft]').forEach(b=>b.onclick=()=>craft(recipes.find(r=>r[0]===b.dataset.craft)))}
+const cats=['همه','ابزار','مواد','ساختمان','لباس','دانش'];$('tabs').innerHTML=cats.map(c=>'<button data-cat="'+c+'" class="'+(c===active?'active':'')+'">'+c+'</button>').join('');$('tabs').onclick=e=>{if(e.target.dataset.cat){active=e.target.dataset.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));renderRecipes()}};$('search').oninput=renderRecipes;
+function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden')}
+function closeModal(){$('modal').classList.add('hidden')}$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+$('craftOpen').onclick=()=>{$('search').focus();toast('دستورها در کارگاه سمت راست هستند')};
+$('wearOpen').onclick=()=>{let arr=recipes.filter(r=>r[5]==='wear'||r[5]==='tool');showModal('لباس و تجهیزات','<div class="grid-items">'+arr.map(r=>'<div class="equip">'+r[1]+' <b>'+r[0]+'</b><br>تعداد ساخته‌شده: '+(state.crafted[r[0]]||0)+(r[5]==='wear'?'<button data-wear="'+r[0]+'" '+(!state.crafted[r[0]]?'disabled':'')+'>پوشیدن / برداشتن</button>':'')).join('')+'</div></div>');document.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{let n=b.dataset.wear;state.worn=state.worn.includes(n)?state.worn.filter(x=>x!==n):[...state.worn,n];renderUI();b.textContent=state.worn.includes(n)?'برداشتن':'پوشیدن / برداشتن';toast('تجهیزات به‌روزرسانی شد')})};
+$('mapOpen').onclick=()=>showModal('نقشه جهان','<p>🟩 جنگل و دشت · 🟦 آب · 🪨 سنگ · 🌳 درخت · 🍓 بوته خوراکی</p><p>موقعیت فعلی تو: '+state.x+' , '+state.y+'</p><p>نقشه در زمان حرکت با تو جابه‌جا می‌شود. برای کشف منابع، اطراف را بگرد.</p>');
+$('saveBtn').onclick=save;
+$('search').addEventListener('input',renderRecipes);
+})();
+</script></body></html>
