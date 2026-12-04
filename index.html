@@ -52,7 +52,7 @@ body.phone-mode .item button{min-height:40px}
 <div id="menu"><div class="menu-card"><div style="font-size:42px">🌲 🧪 ⛏️</div><div class="logo">دنیای علم</div><div class="sub">از یک جنگل ناشناخته تا تمدن تازه</div><div class="menu-actions"><button id="newGame">🌱 شروع جهان جدید (کامپیوتر)</button><button id="phoneGame">📱 شروع با نسخه گوشی</button><button id="continueGame">▶ ادامه ماجراجویی (کامپیوتر)</button><button id="continuePhoneGame">📱 ادامه ماجراجویی (گوشی)</button><button id="howBtn">📖 راهنمای بازی</button><button id="settingsBtn">⚙ تنظیمات</button><button id="skinMenuBtn">🎨 ساخت و انتخاب اسکین</button></div><div class="tiny">نسخه ۳.۰ · ماجراجویی از نمای横<br>حرکت: A / D · پرش: Space · جمع‌آوری: E</div></div></div>
 <div id="game" class="hidden">
 <header class="topbar"><div><span class="brand">🧪 دنیای علم</span> <span class="muted">| روز <b id="day">۱</b></span></div><div class="stats"><span class="pill">🪵 چوب: <b id="wood">0</b></span><span class="pill">🪨 سنگ: <b id="stone">0</b></span><span class="pill">🌿 گیاه: <b id="plant">0</b></span><span class="pill">🍓 غذا: <b id="food">0</b></span><span class="pill">⭐ دانش: <b id="xp">0</b></span></div><button id="menuBtn">☰ منو</button></header>
-<main class="layout"><section class="world-wrap"><canvas id="world"></canvas><div class="hint">حرکت: A / D یا ← / → · پرش: Space · جمع‌آوری: E</div><div class="touch-controls"><div class="move-pad"><button data-move="-1">◀</button><button data-move="1">▶</button></div><div class="action-pad"><button id="jumpBtn">⬆ پرش</button><button id="digDownBtn">⬇ کندن</button><button id="touchUse">E جمع‌آوری</button></div></div></section>
+<main class="layout"><section class="world-wrap"><canvas id="world"></canvas><div class="hint">حرکت: A / D یا ← / → · کندن: S / ↓ · پرش: Space · جمع‌آوری: E</div><div class="touch-controls"><div class="move-pad"><button data-move="-1">◀</button><button data-move="1">▶</button></div><div class="action-pad"><button id="jumpBtn">⬆ پرش</button><button id="digDownBtn">⬇ کندن</button><button id="touchUse">E جمع‌آوری</button></div></div></section>
 <aside class="side">
 <section class="panel"><h3>🎒 کوله‌پشتی</h3><div class="inventory-grid" id="inventory"></div><div class="muted" id="equipSummary" style="margin-top:7px">لباس: معمولی</div></section>
 <section class="panel"><h3>📜 دفترچه دانش</h3><div class="muted" id="objective">چوب و سنگ جمع کن و اولین ابزار خودت را بساز.</div><div class="feed" id="feed"></div></section>
@@ -132,7 +132,7 @@ window.addEventListener('resize',resize);
 function near(){let opts=[];for(let dx=-5;dx<=5;dx++)for(let dy=-4;dy<=3;dy++){let x=state.x+dx,y=state.y+dy;if(x>=0&&y>=0&&x<W&&y<H&&!['air','grass','dirt','water'].includes(world[y][x]))opts.push({x,y,t:world[y][x],d:Math.abs(dx)+Math.abs(dy)})}return opts.sort((a,b)=>a.d-b.d)[0]}
 function gather(){if(interactNearbyBuilding())return;swingUntil=performance.now()+430;let p=near();if(!p){toast('کنار درخت یا تخته‌سنگ برو و E بزن');return}let drops={tree:['wood',5],boulder:['stone',4],stone:['stone',2],ore:['copper',2],berry:['food',2],flower:['plant',2]};let d=drops[p.t];if(!d){toast('این مورد قابل جمع‌آوری نیست');return}let amount=d[1];if(p.t==='tree'&&Object.keys(state.crafted).some(n=>n.includes('تبر')&&(state.crafted[n]||0)>0))amount+=2;if((p.t==='boulder'||p.t==='stone')&&Object.keys(state.crafted).some(n=>n.includes('کلنگ')&&(state.crafted[n]||0)>0))amount+=2;state.inv[d[0]]=(state.inv[d[0]]||0)+amount;state.xp+=1;world[p.y][p.x]='air';log(names[d[0]]+' +'+d[1]+' جمع کردی');renderUI();renderRecipes();draw();toast(names[d[0]]+' به کوله‌پشتی اضافه شد')}
 function move(dx){let x=Math.max(0,Math.min(W-1,state.x+dx));if(world[state.y][x]==='water'){toast('برای عبور از آب به پل یا قایق نیاز داری');return}if(x!==state.x)state.digDepth=0;state.x=x;draw()}function digDown(){let y=(H-13)+(state.digDepth||0);if(y>=H){toast('به انتهای زمین رسیدی');return}let t=world[y]?.[state.x];if(!t||t==='air'){state.digDepth++;toast('مسیر پایین‌تر باز شد');return}if(t==='water'){toast('اینجا آب است؛ نمی‌توانی بکنی');return}world[y][state.x]='air';if(t==='stone'||t==='ore'){let key=t==='ore'?'copper':'stone';state.inv[key]=(state.inv[key]||0)+1;state.xp+=1;renderUI();toast(t==='ore'?'سنگ معدن مس پیدا کردی!':'۱ سنگ به دست آوردی')}else toast('یک بلوک '+(t==='grass'?'چمن':'خاک')+' کندی');state.digDepth++;draw()}function jump(){if(jumpLift===0){jumpVelocity=-11}}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if($('game').classList.contains('hidden'))return;if((k==='a'||k==='arrowleft')&&!e.repeat)move(-1);if((k==='d'||k==='arrowright')&&!e.repeat)move(1);if((k===' '||k==='w'||k==='arrowup')&&!e.repeat)jump();keys[k]=true;if(k==='e'&&!e.repeat)gather();if(k==='escape')closeModal()});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if($('game').classList.contains('hidden'))return;if((k==='a'||k==='arrowleft')&&!e.repeat)move(-1);if((k==='d'||k==='arrowright')&&!e.repeat)move(1);if((k===' '||k==='w'||k==='arrowup')&&!e.repeat)jump();if((k==='s'||k==='arrowdown')&&!e.repeat)digDown();keys[k]=true;if(k==='e'&&!e.repeat)gather();if(k==='escape')closeModal()});
 window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function tick(){jumpVelocity+=.58;jumpLift+=jumpVelocity;if(jumpLift>0){jumpLift=0;jumpVelocity=0}animTime+=.035;if(keys['a']||keys['arrowleft']||keys['d']||keys['arrowright']){if(performance.now()-lastWalk>155){let dir=(keys['a']||keys['arrowleft'])?-1:1;move(dir);lastWalk=performance.now()}}if(++regenTick>1800){regenTick=0;let surf=H-13;for(let x=Math.max(4,state.x-28);x<Math.min(W-4,state.x+29);x++){if(world[surf-1][x]==='air'){let chance=rand(x,Math.floor(performance.now()/60000));if(chance>.997)world[surf-1][x]='boulder';else if(chance>.985)world[surf-1][x]='tree';else if(chance<.015)world[surf-1][x]='berry'}}}}
 function drawTile(x,y,t,sx,sy){
@@ -143,12 +143,14 @@ ctx.fillStyle=grad('#65c6d0','#176a91');ctx.fillRect(px,py,s,s);
 ctx.fillStyle='#b8f4eb88';ctx.fillRect(px+((x*13+y*7)%25),py+7+(seed*13),s*.32,2);
 ctx.fillStyle='#0b5275';ctx.fillRect(px,py+s-5,s,5);
 }else{
-ctx.fillStyle=grad(t==='stone'?'#9ca8a7':t==='ore'?'#887d70':'#78b95d',t==='stone'?'#56666a':t==='ore'?'#554e4a':'#397b45');
+ctx.fillStyle=grad(t==='stone'?'#aab5b4':t==='ore'?'#8f7860':t==='dirt'?'#a8754d':'#78b95d',t==='stone'?'#56666a':t==='ore'?'#554e4a':t==='dirt'?'#67432f':'#397b45');
 ctx.fillRect(px,py,s,s);
-if(t==='grass'){
+if(t==='dirt'){
+ctx.fillStyle='#c18a5c';for(let i=0;i<5;i++){let dx=(seed*997+i*13)%s,dy=(seed*431+i*9)%s;ctx.fillStyle=i%2?'#805337':'#d19a68';ctx.fillRect(px+dx,py+dy,3+(i%2)*2,2)}ctx.fillStyle='#523c30';ctx.fillRect(px,py+s-3,s,3);
+}else if(t==='grass'){
 ctx.fillStyle='#6eb65a';ctx.fillRect(px,py,s,7);
 ctx.fillStyle='#8bd36c';for(let i=0;i<5;i++){let xx=px+((x*17+i*11)%s);ctx.fillRect(xx,py+((i%2)*2),2,4)}
-ctx.fillStyle='#4b914c';ctx.fillRect(px,py+s-4,s,4);
+ctx.fillStyle='#4b914c';ctx.fillRect(px,py+s-4,s,4);ctx.fillStyle='#b5e879';for(let i=0;i<4;i++){let dx=(seed*1000+i*17)%s;ctx.fillRect(px+dx,py+5+(i%2)*3,2,3)}
 }else if(t==='tree'){
 ctx.fillStyle='#60432e';ctx.fillRect(px+s*.39,py+s*.34,s*.22,s*.66);
 ctx.fillStyle='#392d25';ctx.fillRect(px+s*.36,py+s*.42,s*.08,s*.5);
@@ -160,7 +162,7 @@ ctx.fillStyle='#8d633b';ctx.fillRect(px+s*.43,py+s*.58,s*.14,s*.08);
 }else if(t==='stone'||t==='ore'){
 ctx.fillStyle='#303c43';ctx.beginPath();ctx.moveTo(px+s*.12,py+s*.78);ctx.lineTo(px+s*.2,py+s*.35);ctx.lineTo(px+s*.48,py+s*.12);ctx.lineTo(px+s*.8,py+s*.28);ctx.lineTo(px+s*.91,py+s*.72);ctx.lineTo(px+s*.68,py+s*.9);ctx.closePath();ctx.fill();
 ctx.fillStyle=t==='ore'?'#e1a15e':'#c6d0c9';ctx.beginPath();ctx.moveTo(px+s*.2,py+s*.7);ctx.lineTo(px+s*.28,py+s*.37);ctx.lineTo(px+s*.49,py+s*.2);ctx.lineTo(px+s*.7,py+s*.34);ctx.lineTo(px+s*.78,py+s*.67);ctx.lineTo(px+s*.6,py+s*.8);ctx.closePath();ctx.fill();
-ctx.fillStyle=t==='ore'?'#ffe09a':'#edf1e9';ctx.fillRect(px+s*.38,py+s*.35,s*.14,3);ctx.fillRect(px+s*.6,py+s*.53,s*.1,3);
+ctx.fillStyle=t==='ore'?'#ffe09a':'#edf1e9';ctx.fillRect(px+s*.38,py+s*.35,s*.14,3);ctx.fillRect(px+s*.6,py+s*.53,s*.1,3);ctx.fillStyle=t==='ore'?'#9a552d':'#667477';for(let i=0;i<4;i++){let dx=(seed*1000+i*11)%s,dy=(seed*500+i*17)%s;ctx.fillRect(px+dx,py+dy,3,2)}
 }else if(t==='berry'){
 ctx.fillStyle='#25633b';ctx.beginPath();ctx.arc(px+s*.5,py+s*.62,s*.32,0,Math.PI*2);ctx.fill();
 ctx.fillStyle='#4d9d4e';ctx.fillRect(px+s*.25,py+s*.3,s*.5,s*.16);
@@ -181,10 +183,7 @@ for(let i=0;i<5;i++){let x=((i*240+now*9)%(w+180))-80,y=35+(i%3)*32;ctx.fillStyl
 let cols=Math.ceil(w/tile)+2;cam.x=Math.max(0,Math.min(W-cols,state.x-Math.floor(cols/2)));let surface=H-13,groundY=h*.72;
 for(let xx=0;xx<cols;xx++){let x=cam.x+xx,sx=xx*tile;
 for(let yy=0;yy<13;yy++){let t=world[surface+yy]?.[x];if(!t||t==='air')continue;let sy=groundY+yy*tile;
-ctx.fillStyle=yy===0?'#4c9b4e':yy<5?'#95633f':'#68727a';ctx.fillRect(sx,sy,tile,tile);
-ctx.fillStyle=yy===0?'#82ca61':yy<5?'#b47a4a':'#87949a';ctx.fillRect(sx,sy,tile,6);
-ctx.fillStyle='#0002';ctx.fillRect(sx+tile-3,sy,3,tile);
-if(t==='ore'){ctx.fillStyle='#dca36b';ctx.fillRect(sx+10,sy+17,9,7);ctx.fillRect(sx+25,sy+29,6,6)}
+drawTile(x,surface+yy,t,sx,sy);
 }
 let t=world[surface-1]?.[x],sy=groundY-tile;
 if(t==='tree'){ctx.fillStyle='#65452e';ctx.fillRect(sx+tile*.43,sy+tile*.25,tile*.16,tile*.9);ctx.fillStyle='#24623d';ctx.beginPath();ctx.arc(sx+tile*.5,sy+tile*.22,tile*.46,0,7);ctx.fill();ctx.fillStyle='#37864c';ctx.beginPath();ctx.arc(sx+tile*.35,sy+tile*.12,tile*.28,0,7);ctx.fill();ctx.fillStyle='#6ebd62';ctx.beginPath();ctx.arc(sx+tile*.6,sy+tile*.05,tile*.22,0,7);ctx.fill()}
@@ -196,7 +195,7 @@ ctx.fillStyle='#182a2466';ctx.beginPath();ctx.ellipse(px+tile/2,groundY-3,tile*.
 let skin=Array.isArray(state.skin)&&state.skin.length===56?state.skin:savedSkin();for(let sy=0;sy<7;sy++)for(let sx=0;sx<8;sx++){let col=skin[sy*8+sx];if(col){ctx.fillStyle=col;ctx.fillRect(px+tile*(.16+sx*.085),py+tile*(.08+sy*.085),tile*.09,tile*.09)}}
 let step=(keys['a']||keys['arrowleft']||keys['d']||keys['arrowright'])?Math.sin(animTime*2.7)*tile*.07:0;ctx.fillStyle='#263a50';ctx.fillRect(px+tile*.28,py+tile*.78,tile*.18,tile*.22+Math.max(0,step));ctx.fillRect(px+tile*.55,py+tile*.78,tile*.18,tile*.22-Math.min(0,step));ctx.fillStyle='#d7b76b';ctx.fillRect(px+tile*.25,py+tile*.94+step,tile*.23,tile*.09);ctx.fillRect(px+tile*.53,py+tile*.94-step,tile*.23,tile*.09);ctx.strokeStyle='#dca879';ctx.lineWidth=tile*.09;ctx.beginPath();ctx.moveTo(px+tile*.67,py+tile*.5);ctx.lineTo(px+tile*.78+(performance.now()<swingUntil?tile*.16:0),py+tile*.68+(performance.now()<swingUntil?-tile*.12:0));ctx.stroke();
 if(state.heldTool){let heldRecipe=recipes.find(r=>r[0]===state.heldTool);if(heldRecipe){let hx=px+tile*.82+(performance.now()<swingUntil?tile*.14:0),hy=py+tile*.59-(performance.now()<swingUntil?tile*.12:0);ctx.save();ctx.font=(tile*.48)+'px "Apple Color Emoji","Segoe UI Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(heldRecipe[1],hx,hy);ctx.restore();}}
-ctx.fillStyle='#ffffffaa';ctx.font='12px Tahoma';ctx.textAlign='center';ctx.fillText('◀  ▶ حرکت   Space پرش   E جمع‌آوری',w/2,22);
+ctx.fillStyle='#ffffffdd';ctx.font='bold 12px Tahoma';ctx.textAlign='center';ctx.fillText('◀ ▶ حرکت   ↓ / S کندن   Space پرش   E جمع‌آوری',w/2,22);
 }
 function loop(ts){if($('game').classList.contains('hidden'))return;if(ts-last>16){tick();last=ts;draw()}requestAnimationFrame(loop)}
 function renderUI(){state.heldTool=state.heldTool||'';state.buildInv=state.buildInv||{};state.inv.brick=state.inv.brick||0;state.inv.cooked=state.inv.cooked||0;$('day').textContent=state.day;$('wood').textContent=state.inv.wood;$('stone').textContent=state.inv.stone;$('plant').textContent=state.inv.plant;$('food').textContent=state.inv.food;$('xp').textContent=state.xp;$('inventory').innerHTML=Object.entries(state.inv).map(([k,v])=>'<div class="slot"><b>'+({wood:'🪵',stone:'🪨',plant:'🌿',food:'🍓',copper:'🟠',iron:'🔩',gold:'🪙',leather:'🟫',glass:'💎',brick:'🧱',cooked:'🍲'}[k])+'</b>'+(names[k]||({brick:'آجر',cooked:'غذای پخته'}[k]||k))+'<br>'+v+'</div>').join('');$('equipSummary').textContent='پوشیده: '+(state.worn.length?state.worn.join('، '):'لباس معمولی');$('objective').textContent=state.tutorial===0?'هدف: ۴ چوب و ۲ سنگ جمع کن و یک تبر چوبی بساز.':state.tutorial===1?'آفرین! حالا یک خانه یا آتشدان بساز.':'به اکتشاف ادامه بده و دستورهای تازه را امتحان کن.'}
