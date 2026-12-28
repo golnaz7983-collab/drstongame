@@ -28,7 +28,7 @@
 <div class="group"><div class="tag">رویدادها</div><button class="blockbtn b-event" data-kind="event" data-text="با شروع برنامه">🚩 با شروع برنامه</button></div>
 <div class="group"><div class="tag">حرکت</div><button class="blockbtn b-motion" data-kind="motion" data-text="۱۰ قدم حرکت کن" data-value="10">➡️ ۱۰ قدم حرکت کن</button><button class="blockbtn b-motion" data-kind="motion" data-text="به راست بچرخ" data-value="15">↻ به راست بچرخ</button><button class="blockbtn b-motion" data-kind="motion" data-text="پرش کن">⬆️ پرش کن</button><button class="blockbtn b-motion" data-kind="motion" data-text="۵ قدم حرکت کن" data-value="5">۵ قدم حرکت کن</button><button class="blockbtn b-motion" data-kind="motion" data-text="۳۰ قدم حرکت کن" data-value="30">۳۰ قدم حرکت کن</button><button class="blockbtn b-motion" data-kind="motion" data-text="یک دور کامل بچرخ">یک دور کامل بچرخ</button><button class="blockbtn b-motion" data-kind="motion" data-text="به چپ سر بخور">به چپ سر بخور</button><button class="blockbtn b-motion" data-kind="motion" data-text="سه بار بپر">سه بار بپر</button></div>
 <div class="group"><div class="tag">ظاهر</div><button class="blockbtn b-look" data-kind="look" data-text="لباس بعدی">🎭 لباس بعدی</button><button class="blockbtn b-look" data-kind="look" data-text="اندازه را بزرگ کن">🔎 اندازه را بزرگ کن</button><button class="blockbtn b-look" data-kind="look" data-text="اندازه را به حالت عادی برگردان">اندازه عادی</button><button class="blockbtn b-look" data-kind="look" data-text="به حالت عادی برگرد">پاک‌کردن افکت‌ها</button><button class="blockbtn b-look" data-kind="look" data-text="یک لحظه چشمک بزن">چشمک بزن</button></div>
-<div class="group"><div class="tag">گفتگو و صدا</div><button class="blockbtn b-sound" data-kind="say" data-text="سلام! من برنامه‌نویسی یاد می‌گیرم">💬 بگو: سلام!</button><button class="blockbtn b-sound" data-kind="say" data-text="آفرین!">🔊 بگو: آفرین!</button><div class="muted" style="margin-top:9px">متن دلخواهت را بنویس:</div><input id="sayText" type="text" maxlength="160" placeholder="مثلاً سلام به دنیای من!" style="width:100%;padding:10px;border-radius:9px;border:1px solid #344563;background:#0d172b;color:white;margin:6px 0"><button class="blockbtn b-sound" id="addSay">＋ افزودن بلوک گفتن متن من</button><button class="blockbtn b-sound" data-kind="say" data-text="سلام دوست من!">سلام دوست من!</button><button class="blockbtn b-sound" data-kind="say" data-text="امروز روز خوبی است.">امروز روز خوبی است.</button></div>
+<div class="group"><div class="tag">گفتگو و صدا</div><button class="blockbtn b-sound" data-kind="say" data-text="سلام! من برنامه‌نویسی یاد می‌گیرم">💬 بگو: سلام!</button><button class="blockbtn b-sound" data-kind="say" data-text="آفرین!">🔊 بگو: آفرین!</button><div class="muted" style="margin-top:9px">متن دلخواهت را بنویس:</div><input id="sayText" type="text" maxlength="160" placeholder="مثلاً سلام به دنیای من!" style="width:100%;padding:10px;border-radius:9px;border:1px solid #344563;background:#0d172b;color:white;margin:6px 0"><button class="blockbtn b-sound" id="addSay">＋ افزودن بلوک گفتن متن من</button><button class="blockbtn b-sound" id="testVoice">🔈 تست صدای فارسی</button><div id="voiceStatus" class="muted" role="status" style="margin-top:7px;line-height:1.8">برای بررسی صدای فارسی، ابتدا دکمه تست صدا را بزن.</div><button class="blockbtn b-sound" data-kind="say" data-text="سلام دوست من!">سلام دوست من!</button><button class="blockbtn b-sound" data-kind="say" data-text="امروز روز خوبی است.">امروز روز خوبی است.</button></div>
 <div class="group"><div class="tag">کنترل</div><button class="blockbtn b-control" data-kind="control" data-text="۱ ثانیه صبر کن">⏱️ ۱ ثانیه صبر کن</button><button class="blockbtn b-control" data-kind="control" data-text="۲ ثانیه صبر کن">۲ ثانیه صبر کن</button><button class="blockbtn b-control" data-kind="control" data-text="۱۰ بار تکرار کن">۱۰ بار تکرار کن</button><button class="blockbtn b-control" data-kind="control" data-text="همه چیز را از نو شروع کن">همه چیز را از نو شروع کن</button><button class="blockbtn b-control" data-kind="control" data-text="۳ بار تکرار کن">۳ بار تکرار کن</button>
 <button class="blockbtn b-control" data-kind="control" data-text="۵ بار تکرار کن">۵ بار تکرار کن</button>
 <button class="blockbtn b-control" data-kind="control" data-text="همیشه تکرار کن">همیشه تکرار کن</button>
@@ -97,7 +97,27 @@ return '<svg viewBox="0 0 100 160" xmlns="http://www.w3.org/2000/svg"><ellipse c
 function updateAvatar(){ $("sprite").innerHTML=avatarSvg($("character").value); }
 function render(){var host=$("blocks");host.innerHTML="";if(!blocks.length){host.innerHTML='<div class="empty">از ستون سمت راست بلوک‌ها را انتخاب کن تا برنامه‌ات ساخته شود.</div>';}blocks.forEach(function(b,i){var el=document.createElement("div");el.className="program-block "+b.kind;var label=document.createElement("span");label.textContent=(i+1)+". "+b.text;el.appendChild(label);var up=document.createElement("button");up.textContent="↑";up.title="بالا";up.onclick=function(){if(i>0){var t=blocks[i-1];blocks[i-1]=blocks[i];blocks[i]=t;render();}};el.appendChild(up);var down=document.createElement("button");down.textContent="↓";down.title="پایین";down.onclick=function(){if(i<blocks.length-1){var t=blocks[i+1];blocks[i+1]=blocks[i];blocks[i]=t;render();}};el.appendChild(down);var del=document.createElement("button");del.textContent="×";del.title="حذف";del.onclick=function(){blocks.splice(i,1);render();};el.appendChild(del);host.appendChild(el);});$("count").textContent=blocks.length+" بلوک";}
 document.querySelectorAll("[data-kind]").forEach(function(btn){btn.addEventListener("click",function(){blocks.push({kind:btn.getAttribute("data-kind"),text:btn.getAttribute("data-text"),value:btn.getAttribute("data-value")||""});render();});});
-$("addSay").onclick=function(){var phrase=$("sayText").value.trim();if(!phrase){$("sayText").focus();return;}blocks.push({kind:"say",text:phrase});$("sayText").value="";render();};$("sayText").addEventListener("keydown",function(e){if(e.key==="Enter")$("addSay").click();});
+function getPersianVoice(){
+ return new Promise(function(resolve){var voices=window.speechSynthesis?window.speechSynthesis.getVoices():[];if(voices.length){resolve(voices);return;}var done=false;function finish(){if(done)return;done=true;window.speechSynthesis.removeEventListener("voiceschanged",finish);resolve(window.speechSynthesis.getVoices());}window.speechSynthesis.addEventListener("voiceschanged",finish);setTimeout(finish,1200);});
+}
+async function speakText(text){
+ if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){ $("voiceStatus").textContent="این مرورگر قابلیت خواندن متن با صدا را ندارد. از Chrome یا Edge به‌روز استفاده کن.";return false;}
+ var synth=window.speechSynthesis;
+ try{
+  synth.cancel();var voices=await getPersianVoice();
+  var fa=voices.filter(function(v){return /^fa([_-]|$)/i.test(v.lang||"")||/persian|فارسی/i.test(v.name||"");});
+  var utter=new SpeechSynthesisUtterance(text);utter.lang="fa-IR";utter.rate=.82;utter.pitch=1;utter.volume=1;
+  if(fa.length)utter.voice=fa[0];
+  $("voiceStatus").textContent=fa.length?"صدای فارسی فعال است: "+fa[0].name:"صدای اختصاصی فارسی پیدا نشد؛ از صدای پیش‌فرض دستگاه استفاده می‌شود.";
+  return await new Promise(function(resolve){
+   var ended=false,timer=setTimeout(function(){if(!ended){ended=true;resolve(false);}},Math.max(12000,text.length*260));
+   utter.onend=function(){if(ended)return;ended=true;clearTimeout(timer);resolve(true);};
+   utter.onerror=function(){if(ended)return;ended=true;clearTimeout(timer);$("voiceStatus").textContent="خواندن صدا با خطا روبه‌رو شد. ممکن است صدای فارسی روی دستگاه نصب نباشد.";resolve(false);};
+   synth.resume();synth.speak(utter);
+  });
+ }catch(err){$("voiceStatus").textContent="پخش صدا در این مرورگر انجام نشد.";return false;}
+}
+$("addSay").onclick=function(){var phrase=$("sayText").value.trim();if(!phrase){$("sayText").focus();return;}blocks.push({kind:"say",text:phrase});$("sayText").value="";render();};$("testVoice").onclick=function(){speakText($("sayText").value.trim()||"سلام! صدای فارسی آماده است.");};$("sayText").addEventListener("keydown",function(e){if(e.key==="Enter")$("addSay").click();});
 function setBackground(v){$("stage").className="stage"+(v==="day"?"":" "+v);}
 $("background").onchange=function(){setBackground(this.value);};
 $("character").onchange=function(){updateAvatar();};
@@ -130,7 +150,7 @@ async function executeBlock(b){
   else if(b.text.includes("لباس")){costume++;updateAvatar();await wait(250);}
   else if(b.text.includes("عادی")){await animateTo({scale:1,angle:0},350);$("sprite").style.filter="drop-shadow(0 6px 5px #0005)";}
   else if(b.text.includes("چشمک")){for(var blink=0;blink<3&&running;blink++){$("sprite").style.opacity=".12";await wait(140);$("sprite").style.opacity="1";await wait(140);}}
- }else if(b.kind==="say"){$("bubble").textContent=b.text;$("bubble").style.display="block";if(window.speechSynthesis&&window.SpeechSynthesisUtterance){try{window.speechSynthesis.cancel();var utter=new SpeechSynthesisUtterance(b.text);utter.lang="fa-IR";utter.rate=.92;window.speechSynthesis.speak(utter);}catch(e){}}await wait(Math.max(1200,Math.min(5000,b.text.length*65)));$("bubble").style.display="none";}
+ }else if(b.kind==="say"){$("bubble").textContent=b.text;$("bubble").style.display="block";await speakText(b.text);await wait(250);$("bubble").style.display="none";}
  else if(b.kind==="control"){if(b.text.includes("صبر"))await wait(1000);else if(b.text.includes("لبه")){if(x>82)await animateTo({x:18,angle:angle+180},450);else if(x<18)await animateTo({x:82,angle:angle+180},450);}else if(b.text.includes("متوقف"))running=false;}
 }
 async function runProgram(){
@@ -140,7 +160,7 @@ async function runProgram(){
   else await executeBlock(b);if(running)await wait(100);
  }}finally{running=false;$("run").disabled=false;}
 }
-$("run").onclick=runProgram;$("stop").onclick=function(){running=false;if(window.speechSynthesis)window.speechSynthesis.cancel();$("bubble").style.display="none";$("run").disabled=false;};
+$("run").onclick=runProgram;$("stop").onclick=function(){running=false;if(window.speechSynthesis)window.speechSynthesis.cancel();$("bubble").style.display="none";$("run").disabled=false;$("voiceStatus").textContent="پخش صدا متوقف شد.";};
 $("reset").onclick=function(){running=false;blocks=[];render();resetSprite();};
 $("save").onclick=function(){try{localStorage.setItem("kodnevis-project",JSON.stringify({blocks:blocks,bg:$("background").value,character:$("character").value}));alert("پروژه در همین مرورگر ذخیره شد.");}catch(e){alert("ذخیره‌سازی در این مرورگر در دسترس نیست.");}};
 try{var saved=localStorage.getItem("kodnevis-project");if(saved){var p=JSON.parse(saved);blocks=p.blocks||[];$("background").value=p.bg||"day";$("character").value=String(p.character==null?0:p.character);if(!$("character").value)$("character").value="0";setBackground($("background").value);updateAvatar();render();}}catch(e){}
