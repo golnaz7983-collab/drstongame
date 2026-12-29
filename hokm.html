@@ -52,8 +52,8 @@ input:focus{outline:2px solid #f0c66f;outline-offset:2px}
 <div class="gamebar"><div class="score"><span>تیم تو: <b id="teamScore">۰</b></span><span>تیم ربات‌ها: <b id="enemyScore">۰</b></span><span>حکم: <b id="trumpLabel">—</b></span></div><div><button class="secondary" id="homeBtn">منوی اصلی</button> <button class="secondary" id="newRoundBtn">دور تازه</button></div></div>
 <div class="panel" style="padding:12px"><div class="gamebar"><b id="roundLabel">دور ۱</b><span class="level">سطح ربات‌ها: <b id="levelLabel">۱</b>/۱۰</span><span class="muted" id="turnInfo">منتظر شروع...</span></div>
 <div class="table">
-<div class="seat top" id="seat2"><div class="face">🤖</div><div class="name">ربات حریف</div><div class="count">۱۳ کارت</div></div>
-<div class="seat left" id="seat1"><div class="face">🤖</div><div class="name">هم‌تیمی</div><div class="count">۱۳ کارت</div></div>
+<div class="seat top" id="seat2"><div class="face">🤖</div><div class="name">هم‌تیمی</div><div class="count">۱۳ کارت</div></div>
+<div class="seat left" id="seat1"><div class="face">🤖</div><div class="name">ربات حریف</div><div class="count">۱۳ کارت</div></div>
 <div class="seat right" id="seat3"><div class="face">🤖</div><div class="name">ربات حریف</div><div class="count">۱۳ کارت</div></div>
 <div class="trick" id="trick"></div>
 <div class="seat bottom" id="seat0"><div class="face">👑</div><div class="name" id="seat0name">تو</div><div class="count">۱۳ کارت</div></div>
@@ -75,8 +75,8 @@ function saveProfile(){localStorage.setItem("hokm-profile",JSON.stringify(profil
 function card(s,r){return {s,r,v:values[r]}}
 function sortHand(h){h.sort((a,b)=>suits.indexOf(a.s)-suits.indexOf(b.s)||a.v-b.v)}
 function makeDeck(){let d=[];suits.forEach(s=>ranks.forEach(r=>d.push(card(s,r))));for(let i=d.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
-function startRound(){hands=[[],[],[],[]];let deck=makeDeck();hakem=Math.floor(Math.random()*4);deckRemainder=deck;for(let n=0;n<5;n++)for(let p=0;p<4;p++)hands[p].push(deckRemainder.pop());hands.forEach(sortHand);team=enemy=0;plays=[];roundDone=false;leader=hakem;turn=hakem;history=[];$("teamScore").textContent="۰";$("enemyScore").textContent="۰";$("roundLabel").textContent="دور "+fa(round);$("levelLabel").textContent=fa(level);$("trumpLabel").textContent="در انتظار انتخاب";$("trick").innerHTML="";renderSeats();renderHand();$("message").textContent="حاکم این دور: "+seatName(hakem)+"؛ او باید حکم را انتخاب کند.";if(hakem===0){$("trumpModal").classList.remove("hidden")}else{let s=bestSuit(hands[hakem]);setTimeout(()=>setTrump(s),900)}}
-function seatName(p){return p===0?name:(p===1?"هم‌تیمی "+botNames[1]:(p===2?botNames[2]:botNames[3]))}
+function startRound(){hands=[[],[],[],[]];let deck=makeDeck();hakem=Math.floor(Math.random()*4);botNames=["آذرخش","شاهین","باران","سامان"].sort(()=>Math.random()-.5);deckRemainder=deck;for(let n=0;n<5;n++)for(let p=0;p<4;p++)hands[p].push(deckRemainder.pop());hands.forEach(sortHand);team=enemy=0;plays=[];roundDone=false;leader=hakem;turn=hakem;history=[];$("teamScore").textContent="۰";$("enemyScore").textContent="۰";$("roundLabel").textContent="دور "+fa(round);$("levelLabel").textContent=fa(level);$("trumpLabel").textContent="در انتظار انتخاب";$("trick").innerHTML="";renderSeats();renderHand();$("message").textContent="حاکم این دور: "+seatName(hakem)+"؛ او باید حکم را انتخاب کند.";if(hakem===0){$("trumpModal").classList.remove("hidden")}else{let s=bestSuit(hands[hakem]);setTimeout(()=>setTrump(s),900)}}
+function seatName(p){return p===0?name:(p===2?"هم‌تیمی "+botNames[2]:botNames[p])}
 function bestSuit(h){let scores=suits.map(s=>({s,score:h.filter(c=>c.s===s).reduce((a,c)=>a+c.v,0)+h.filter(c=>c.s===s).length*3}));scores.sort((a,b)=>b.score-a.score);return scores[0].s}
 function setTrump(s){trump=s;$("trumpLabel").textContent=s+" "+suitName(s);$("trumpModal").classList.add("hidden");for(let n=0;n<8;n++)for(let p=0;p<4;p++)hands[p].push(deckRemainder.pop());hands.forEach(sortHand);turn=hakem;leader=hakem;renderSeats();renderHand();$("message").textContent="حکم "+s+" انتخاب شد؛ "+seatName(hakem)+" شروع می‌کند.";if(turn!==0)setTimeout(botTurn,700);}
 
